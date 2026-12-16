@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rahjulacooks — Homemade food, made to order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf3e3;--card:#fffaf1;--ink:#3b1d10;--mute:#7a6253;--line:#ecdcc3;--green:#b5401a;--gold:#e8a317;--btn:#b5401a;--btn-ink:#fff;--tag:#f4e3c8;--hero:#f7e4c6;--hero-ink:#3b1d10;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e120b;--card:#2a1a10;--ink:#f7e9d3;--mute:#c4ad96;--line:#40291a;--green:#ee8a5c;--btn:#f0a05c;--btn-ink:#2a1a10;--tag:#38241a;--hero:#2e1c11;--hero-ink:#f7e9d3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1e120b;--card:#2a1a10;--ink:#f7e9d3;--mute:#c4ad96;--line:#40291a;--green:#ee8a5c;--btn:#f0a05c;--btn-ink:#2a1a10;--tag:#38241a;--hero:#2e1c11;--hero-ink:#f7e9d3;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(88px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px 'Bricolage Grotesque',sans-serif}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:20px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+nav{display:flex;align-items:center;gap:22px;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 16px Figtree,sans-serif;padding:12px 22px;cursor:pointer;text-decoration:none;text-align:center}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--hero);color:var(--hero-ink)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:19px;max-width:460px;margin:18px 0 26px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{background:var(--btn);color:var(--btn-ink)}
+.hero .btn.alt{background:transparent;color:var(--hero-ink)}
+.hero img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px;display:block}
+section{padding:60px 0}
+h2{font-size:clamp(28px,4vw,38px);font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:8px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.item .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item h3{font-size:21px;font-weight:700}
+.price{font-weight:600;color:var(--green);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:var(--tag);border-radius:999px;font-size:13px;padding:2px 10px;color:var(--mute)}
+.item p{margin:0;font-size:15px;color:var(--mute);flex:1}
+.item .btn{margin-top:6px;width:100%}
+.contact{background:var(--card);border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:720px}
+.cbox{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.cbox small{color:var(--mute);display:block}
+.cbox a{font:700 24px 'Bricolage Grotesque',sans-serif;text-decoration:none;word-break:break-word}
+.cform{max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 22px 22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.logoimg{height:64px;width:auto;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logoimg{background:#fdf3e3;border-radius:12px;padding:3px 8px}}
+footer{padding:26px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:var(--bg);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;gap:12px}
+#bar.on{display:flex}
+#bar .btn{background:var(--gold);color:#1c2a22}
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg{padding:24px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+label{display:block;font-weight:600;font-size:15px;margin-top:14px}
+input,textarea{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:19px;padding:14px 0 0}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.acts{display:flex;gap:10px;margin-top:18px}
+.acts .btn{flex:1}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:36px}nav .hide{display:none}section{padding:44px 0}body{padding-bottom:70px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#top" aria-label="Rahjulacooks home"><img class="logoimg" src="images/logo.png" alt="Rahjulacooks"></a>
+<nav><a class="hide" href="#menu">Menu</a><a class="hide" href="#custom">Custom orders</a><a class="hide" href="#contact">Contact</a><a class="btn" href="tel:4199825877">Call to order</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Homemade food, made to order.</h1>
+<p>Pick your favorites, send your order, and we’ll get cooking. You pay when you pick up your food.</p>
+<div class="row"><a class="btn" href="#menu">See the menu</a><a class="btn alt" href="tel:4199825877">419-982-5877</a></div>
+</div>
+<img src="images/samosa.jpg" alt="Plate of golden samosas with chutney">
+</div></div>
+
+<section id="menu"><div class="wrap">
+<h2>Menu</h2>
+<p class="sub">Everything is made fresh, while supplies last.</p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="custom"><div class="wrap">
+<h2>Custom orders</h2>
+<p class="sub">Planning a party, gathering, or just want something not on the menu? Tell us what you have in mind and we’ll get back to you with a price.</p>
+<div class="cform">
+<label for="cn">Your name</label><input id="cn" autocomplete="name">
+<label for="cp">Phone number</label><input id="cp" type="tel" autocomplete="tel">
+<label for="cw">What would you like?</label><textarea id="cw" rows="3" placeholder="Dishes, spice level, dietary needs"></textarea>
+<div class="two"><div><label for="cq">How many people or pieces?</label><input id="cq"></div><div><label for="cd">Date needed</label><input id="cd" type="date"></div></div>
+<button class="btn" id="cSend" style="margin-top:20px">Send custom order request</button>
+<p class="note">This opens a text message to Rahjulacooks. Pay in person at pickup.</p>
+</div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Get in touch</h2>
+<p class="sub">Questions, bigger orders, or want to check what’s available? Call, text, or email.</p>
+<div class="cards">
+<div class="cbox"><small>Phone or text</small><a href="tel:4199825877">419-982-5877</a></div>
+<div class="cbox" id="emailBox" hidden><small>Email</small><a id="emailLink" href="#"></a></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">© Rahjulacooks</div></footer>
+
+<div id="bar"><span id="barTxt"></span><button class="btn" id="open">View order</button></div>
+
+<dialog id="dlg"><div class="dlg">
+<h2 style="font-size:26px">Your order</h2>
+<div id="lines"></div>
+<div class="total"><span>Total</span><span id="tot"></span></div>
+<label for="nm">Your name</label><input id="nm" autocomplete="name">
+<label for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel">
+<label for="nt">Notes (toppings, drink options, spice level)</label><textarea id="nt" rows="2"></textarea>
+<p class="note">Tapping “Send order” opens a text message to Rahjulacooks with your order. You pay in person at pickup.</p>
+<div class="acts"><button class="btn alt" id="close">Keep browsing</button><button class="btn" id="send">Send order</button></div>
+</div></dialog>
+
+<script>
+var PHONE="4199825877";
+var EMAIL="rahulmbarua@icloud.com";
+var ITEMS=[
+{id:"aloo",n:"Aloo Puff",p:2,t:["Spicy","Street food"],d:"Flaky, golden pastry layers around a warm filling of spiced potatoes and sweet caramelized onions, with cumin, ginger, and green chili. $2 each.",i:"images/aloo.jpg"},
+{id:"samosa",n:"Samosa",p:3,t:["Spicy","Street food"],d:"Golden, crisp triangles packed with spiced potatoes and peas, fried until flaky and served hot. $3 each.",i:"images/samosa.jpg"},
+{id:"chicken",n:"Chicken Pickle",p:10,t:["Spicy","Tangy"],d:"Andhra-style chicken, bold and spicy, with aromatic spices and a tangy balance.",i:"images/chicken.jpg"},
+{id:"pizza",n:"Pizza",p:5,t:["Customizable"],d:"Crisp, blistered crust, slow-simmered garlic and basil tomato sauce, and stretchy mozzarella. $5 a slice. Ask about toppings.",i:"images/pizza.jpg"},
+{id:"boba",n:"Popping Boba",p:6,t:["Drink","Customizable"],d:"Caffeine-free fruit tea in peach, mango, or dragon fruit, with your choice of sweetness and ice, topped with mango popping boba.",i:"images/boba.jpg"},
+{id:"paratha",n:"Paratha",p:3,t:["Flatbread"],d:"Flaky, buttery whole wheat flatbread griddled with ghee. Great with curries, dal, or yogurt. $3 each.",i:"images/paratha.jpg",pos:"50% 15%"},
+{id:"gulab",n:"Gulab Jamun",p:6,t:["Dessert","Street food"],d:"Soft milk dumplings fried golden and soaked in warm syrup with cardamom, saffron, and rose water.",i:"images/gulab.jpg"}
+];
+var cart={};
+var $=function(s){return document.querySelector(s)};
+var money=function(n){return "$"+n.toFixed(2)};
+if(EMAIL){$("#emailBox").hidden=false;$("#emailLink").href="mailto:"+EMAIL;$("#emailLink").textContent=EMAIL}
+$("#grid").innerHTML=ITEMS.map(function(x){return '<article class="item"><img src="'+x.i+'" alt="'+x.n+'" loading="lazy"'+(x.pos?' style="object-position:'+x.pos+'"':'')+'><div class="body"><div class="top"><h3>'+x.n+'</h3><span class="price">'+money(x.p)+'</span></div><div class="tags">'+x.t.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div><p>'+x.d+'</p><button class="btn" data-add="'+x.id+'">Add to order</button></div></article>'}).join('');
+function find(id){return ITEMS.filter(function(x){return x.id===id})[0]}
+function sum(){var c=0,t=0;for(var k in cart){c+=cart[k];t+=cart[k]*find(k).p}return{c:c,t:t}}
+function draw(){
+ var s=sum();
+ $("#bar").classList.toggle("on",s.c>0);
+ $("#barTxt").textContent=s.c+(s.c===1?" item · ":" items · ")+money(s.t);
+ $("#tot").textContent=money(s.t);
+ $("#lines").innerHTML=Object.keys(cart).map(function(k){var x=find(k);return '<div class="line"><span>'+x.n+' <small>'+money(x.p)+'</small></span><span class="qty"><button data-d="'+k+'" aria-label="Remove one '+x.n+'">−</button><b>'+cart[k]+'</b><button data-u="'+k+'" aria-label="Add one '+x.n+'">+</button></span></div>'}).join('');
+ if(!s.c&&$("#dlg").open)$("#dlg").close();
+}
+document.addEventListener("click",function(e){
+ var a=e.target.getAttribute("data-add"),u=e.target.getAttribute("data-u"),d=e.target.getAttribute("data-d");
+ if(a){cart[a]=(cart[a]||0)+1;draw()}
+ if(u){cart[u]++;draw()}
+ if(d){cart[d]--;if(!cart[d])delete cart[d];draw()}
+});
+$("#open").onclick=function(){draw();$("#dlg").showModal()};
+$("#close").onclick=function(){$("#dlg").close()};
+$("#send").onclick=function(){
+ var s=sum(),nm=$("#nm").value.trim(),ph=$("#ph").value.trim();
+ if(!s.c)return;
+ if(!nm||!ph){alert("Please add your name and phone number so we can reach you.");return}
+ var body="New order from "+nm+" ("+ph+"):\n"+Object.keys(cart).map(function(k){return cart[k]+" x "+find(k).n}).join("\n")+"\nTotal: "+money(s.t)+($("#nt").value.trim()?"\nNotes: "+$("#nt").value.trim():"")+"\nPay at pickup.";
+ location.href="sms:"+PHONE+"?&body="+encodeURIComponent(body);
+};
+$("#cSend").onclick=function(){
+ var nm=$("#cn").value.trim(),ph=$("#cp").value.trim(),w=$("#cw").value.trim();
+ if(!nm||!ph||!w){alert("Please add your name, phone number, and what you would like.");return}
+ var q=$("#cq").value.trim(),d=$("#cd").value;
+ var body="Custom order request from "+nm+" ("+ph+"):\n"+w+(q?"\nQuantity: "+q:"")+(d?"\nDate needed: "+d:"");
+ location.href="sms:"+PHONE+"?&body="+encodeURIComponent(body);
+};
+</script>
+</body>
+</html>
